@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 
 import { HelloWave } from '@/components/hello-wave';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
@@ -35,6 +35,12 @@ export default function HomeScreen() {
           </ThemedText>{' '}
           to open developer tools.
         </ThemedText>
+        {/* NativeWind sample: tailwind classes via className */}
+        <View className="mt-2 rounded-xl bg-brand-500/10 p-4 border border-brand-500/30">
+          <Text className="text-blue-400 dark:text-brand-300 font-semibold">
+            NativeWind is configured. Edit tailwind.config.js to customize.
+          </Text>
+        </View>
       </ThemedView>
       <ThemedView style={styles.stepContainer}>
         <Link href="/modal">
