@@ -24,6 +24,19 @@ module.exports = {
           900: '#1e3a8a',
           950: '#172554'
         }
+      },
+      fontFamily: {
+        palatino: ['palatino'],
+        inter: ['Inter_400Regular', 'Inter_500Medium', 'Inter_600SemiBold', 'Inter_700Bold'],
+        'inter-thin': ['Inter_100Thin'],
+        'inter-extralight': ['Inter_200ExtraLight'],
+        'inter-light': ['Inter_300Light'],
+        'inter-regular': ['Inter_400Regular'],
+        'inter-medium': ['Inter_500Medium'],
+        'inter-semibold': ['Inter_600SemiBold'],
+        'inter-bold': ['Inter_700Bold'],
+        'inter-extrabold': ['Inter_800ExtraBold'],
+        'inter-black': ['Inter_900Black'],
       }
     },
   },
