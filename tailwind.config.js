@@ -23,10 +23,21 @@ module.exports = {
           800: '#1e40af',
           900: '#1e3a8a',
           950: '#172554'
-        }
+        },
+        accentBlue: "#ACDEDF"
       },
       fontFamily: {
         palatino: ['palatino'],
+        'palatino-light': ['palatino-light'],
+        'palatino-light-italic': ['palatino-light-italic'],
+        'palatino-roman': ['palatino-roman'],
+        'palatino-italic': ['palatino-italic'],
+        'palatino-medium': ['palatino-medium'],
+        'palatino-medium-italic': ['palatino-medium-italic'],
+        'palatino-bold': ['palatino-bold'],
+        'palatino-bold-italic': ['palatino-bold-italic'],
+        'palatino-black': ['palatino-black'],
+        'palatino-black-italic': ['palatino-black-italic'],
         inter: ['Inter_400Regular', 'Inter_500Medium', 'Inter_600SemiBold', 'Inter_700Bold'],
         'inter-thin': ['Inter_100Thin'],
         'inter-extralight': ['Inter_200ExtraLight'],

@@ -4,14 +4,14 @@ import { supabase } from '@/lib/supabase';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import {
-    ActivityIndicator,
-    KeyboardAvoidingView,
-    Platform,
-    Pressable,
-    ScrollView,
-    Text,
-    TextInput,
-    View,
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -38,13 +38,13 @@ export default function AuthScreen() {
     setErrorMessage(null);
 
     try {
-      // Validate inputs
+    
       if (!email || !password) {
         setErrorMessage('Please enter both email and password');
         return;
       }
 
-      // Step 1: Authenticate with Supabase
+    
       const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
         email: email.trim(),
         password,
@@ -57,9 +57,9 @@ export default function AuthScreen() {
 
       const user = authData.user;
 
-      // Step 2: Role-specific verification
+    
       if (userRole === 'freelancer') {
-        // For freelancers: Check vetting status
+      
         const { data: vettingData, error: vettingError } = await supabase
           .from('vettingapplications')
           .select('id, status, name, email, currentStage')
@@ -72,11 +72,11 @@ export default function AuthScreen() {
           return;
         }
 
-        // Check if vetting status is accepted - only "accepted" status can login
+      
         if (vettingData.status !== 'accepted') {
           await supabase.auth.signOut();
           
-          // Provide specific error messages based on application status
+        
           const statusMessages: Record<string, string> = {
             'not_completed': 'Please complete your vetting application (Round 1).',
             'under_review': 'Your Round 1 application is under review. Please wait for approval.',
@@ -93,7 +93,7 @@ export default function AuthScreen() {
           return;
         }
 
-        // Check if student profile exists
+      
         const { data: studentProfile, error: profileError } = await supabase
           .from('student_profiles')
           .select('id, name, authId')
@@ -107,12 +107,19 @@ export default function AuthScreen() {
           return;
         }
 
-        // Success - store user data
+      
         setUser(user.email || email, 'freelancer', user.id);
-        router.replace('/(main)/swipescreen');
+        
+      
+        const { hasSeenPager } = useOnboardingStore.getState();
+        if (!hasSeenPager && userRole === 'freelancer') {
+          router.replace('/onboarding');
+        } else {
+          router.replace('/(main)/swipescreen');
+        }
 
       } else if (userRole === 'client') {
-        // For clients: Check if client profile exists
+      
         const { data: clientData, error: clientError } = await supabase
           .from('clients')
           .select('id, name, email, verified')
@@ -125,7 +132,7 @@ export default function AuthScreen() {
           return;
         }
 
-        // Success - store user data
+      
         setUser(user.email || email, 'client', user.id);
         router.replace('/(main)/swipescreen');
       }

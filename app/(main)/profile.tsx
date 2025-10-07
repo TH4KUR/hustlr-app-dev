@@ -3,7 +3,7 @@ import { supabase } from '@/lib/supabase';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from 'react-native';
-import { CaretRight, PencilSimple } from 'react-native-phosphor';
+import { CaretRight, Star } from 'react-native-phosphor';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface StudentProfile {
@@ -98,30 +98,31 @@ export default function ProfileScreen() {
   const reviewCount = Math.floor(totalProjects * 0.6);
 
   return (
-    <SafeAreaView className="flex-1 bg-gray-100">
+    <SafeAreaView className="flex-1 bg-gray-50 pt-4" edges={['top']}>
       <ScrollView className="flex-1 px-5" showsVerticalScrollIndicator={false}>
         {/* Header */}
         <View className="flex-row justify-between items-center mt-5 mb-2.5">
           <View className="flex-row items-center gap-2.5">
-            <Text className="text-2xl font-inter-semibold text-black">
+            <Text className="text-3xl font-palatino-medium text-black">
               Hi {displayName}
             </Text>
-            <View className="bg-[#b8e6e1] px-3 py-1 rounded-xl">
-              <Text className="text-xs text-[#2d7a6e] font-inter-medium">
+            <View className="bg-teal-100 px-3 py-2 rounded-xl">
+              <Text className="text-xs text-teal-800 font-inter-medium">
                 {userRole === 'freelancer' ? 'Freelancer' : 'Client'}
               </Text>
             </View>
           </View>
-          <TouchableOpacity className="flex-row items-center gap-1">
+          {/* <TouchableOpacity className="flex-row items-center gap-1">
             <PencilSimple size={16} color="#666" />
             <Text className="text-xs text-gray-600 font-inter-regular">Edit Profile</Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
         </View>
-
         {/* Welcome Message */}
         <Text className="text-sm text-gray-600 mb-5 font-inter-regular">
           Welcome to your Hustlr Dashboard
         </Text>
+
+            <View className="h-px bg-gray-300 mb-4" />
 
         {/* Profile Section */}
         <View className="mb-6">
@@ -131,18 +132,19 @@ export default function ProfileScreen() {
           <Text className="text-sm text-gray-600 mb-3 font-inter-regular">
             Your Hustlr identity
           </Text>
-          <TouchableOpacity className="bg-gray-200 p-4 rounded-xl flex-row justify-between items-center">
+          <TouchableOpacity className="bg-gray-100 border border-gray-300 p-4 rounded-xl flex-row justify-between items-center" onPress={() => router.push('/editprofile')}>
             <View>
               <Text className="text-base font-inter-medium text-black mb-1">
-                Review Your Swipe Card
+                Review/Edit Your Swipe Card
               </Text>
-              <Text className="text-xs text-gray-600 font-inter-regular">
+              <Text className="text-sm text-gray-600 font-inter-regular">
                 See how your profile looks to clients
               </Text>
             </View>
             <CaretRight size={24} color="#666" />
           </TouchableOpacity>
         </View>
+            <View className="h-px bg-gray-300 mb-4" />
 
         {/* Earnings Section */}
         <View className="mb-6">
@@ -174,6 +176,7 @@ export default function ProfileScreen() {
             </TouchableOpacity>
           </View>
         </View>
+            <View className="h-px bg-gray-300 mb-4" />
 
         {/* Gigs Section */}
         <View className="mb-6">
@@ -185,24 +188,24 @@ export default function ProfileScreen() {
           </Text>
           <View className="flex-row gap-3 h-[180px]">
             <View className="flex-1 bg-black p-4 rounded-2xl justify-between">
-              <Text className="text-sm text-gray-400 mb-1 font-inter-regular">Projects</Text>
+              <Text className="text-lg text-gray-300 mb-1 font-inter-medium">Projects</Text>
               <Text className="text-3xl font-inter-bold text-white">
                 {totalProjects}
               </Text>
             </View>
             <View className="flex-1 gap-3">
-              <View className="flex-1 bg-gray-200 p-4 rounded-2xl justify-between">
-                <Text className="text-sm text-gray-600 mb-1 font-inter-regular">Ratings</Text>
+              <View className="flex-1 border-gray-300 bg-gray-100 border p-4 rounded-2xl justify-between">
+                <Text className="text-base text-gray-800 mb-1 font-inter-medium">Ratings</Text>
                 <View className="flex-row items-center gap-1.5">
                   <Text className="text-2xl font-inter-bold text-black">
                     {rating > 0 ? rating.toFixed(1) : '0.0'}
                   </Text>
-                  <Text className="text-lg">⭐</Text>
+                  <Star size={20} color="#fbbf24" weight="fill" />
                 </View>
               </View>
-              <View className="flex-1 bg-gray-200 p-4 rounded-2xl justify-between">
+              <View className="flex-1 border-gray-300 bg-gray-100 border p-4 rounded-2xl justify-between">
                 <View className="flex-row justify-between items-center">
-                  <Text className="text-sm text-gray-600 font-inter-regular">Reviews</Text>
+                  <Text className="text-base text-gray-800 font-inter-medium">Reviews</Text>
                   {reviewCount > 0 && (
                     <View className="bg-gray-300 px-2 py-0.5 rounded-lg">
                       <Text className="text-xs text-gray-600 font-inter-regular">New</Text>
@@ -216,6 +219,7 @@ export default function ProfileScreen() {
             </View>
           </View>
         </View>
+            <View className="h-px bg-gray-300 mb-4" />
 
         {/* Ongoing Projects */}
         <View className="mb-6">
@@ -287,9 +291,9 @@ export default function ProfileScreen() {
         {/* Logout Button */}
         <TouchableOpacity 
           onPress={handleLogout}
-          className="bg-gray-200 p-4 rounded-xl items-center mt-2"
+          className="bg-red-50 border border-red-200 p-4 rounded-xl items-center mt-2"
         >
-          <Text className="text-base text-red-500 font-inter-medium">
+          <Text className="text-base text-red-600 font-inter-medium">
             Logout
           </Text>
         </TouchableOpacity>
