@@ -1,7 +1,7 @@
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { Tabs } from 'expo-router';
-import { Fire, User } from 'react-native-phosphor';
+import { ChatCircle, Fire, User } from 'react-native-phosphor';
 
 export default function MainLayout() {
   const colorScheme = useColorScheme();
@@ -31,12 +31,39 @@ export default function MainLayout() {
         }}
       />
       <Tabs.Screen
+        name="chatlist"
+        options={{
+          title: 'Chats',
+          tabBarIcon: ({ color, focused }) => (
+            <ChatCircle size={24} color={color} weight={focused ? 'fill' : 'regular'} />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="profile"
         options={{
           title: 'Profile',
           tabBarIcon: ({ color, focused }) => (
             <User size={24} color={color} weight={focused ? 'fill' : 'regular'} />
           ),
+        }}
+      />
+      <Tabs.Screen
+        name="chat"
+        options={{
+          href: null, // Hide from tab bar
+        }}
+      />
+      <Tabs.Screen
+        name="clientchat"
+        options={{
+          href: null, // Hide from tab bar
+        }}
+      />
+      <Tabs.Screen
+        name="freelancerchat"
+        options={{
+          href: null, // Hide from tab bar
         }}
       />
     </Tabs>
